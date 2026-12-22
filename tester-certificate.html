@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tester certificate – Ajou Technovate Hackathon 3.0</title>
+<link rel="icon" href="assets/technovate-mark.svg">
+<link rel="stylesheet" href="assets/app.css?v=20261119a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,600;0,700;0,800;0,900;1,500&display=swap" rel="stylesheet">
+<style>
+  .maker { margin-top: 26px; }
+  .maker .row { gap: 10px; flex-wrap: wrap; }
+  .maker input { flex: 1; min-width: 220px; font-size: 18px; }
+  .preview { margin-top: 18px; width: 100%; aspect-ratio: 1123 / 794; position: relative; overflow: hidden; border-radius: 10px;
+             box-shadow: 0 18px 50px rgba(0,0,0,.45); background: #fff; }
+  .preview .cert { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  #capture { position: fixed; left: -20000px; top: 0; }
+
+  /* ---- the certificate (A4 landscape at 96 dpi) ---- */
+  .cert { width: 1123px; height: 794px; background: #fff; font-family: "Montserrat", "Segoe UI", Arial, sans-serif; color: #1b2433; }
+  .cert .frame { position: absolute; inset: 30px; border: 4.5px solid #0A1A3F; }
+  .cert .frame::after { content: ""; position: absolute; inset: 8px; border: 1.5px solid #F7931E; }
+  .cert .band { position: absolute; left: 30px; top: 30px; bottom: 30px; width: 178px; background: #0A1A3F;
+                background-image: radial-gradient(circle at 50% 0%, rgba(247,147,30,.55), transparent 62%),
+                  linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+                background-size: auto, 22px 22px, 22px 22px; display: flex; flex-direction: column; align-items: center; padding-top: 52px; }
+  .cert .seal { width: 124px; height: 124px; border-radius: 50%; background: #fff; padding: 5px; box-shadow: 0 0 0 5px rgba(255,255,255,.22); }
+  .cert .seal img { width: 100%; height: 100%; display: block; }
+  .cert .uni { margin-top: 26px; color: #fff; text-align: center; font-weight: 800; font-size: 15px; letter-spacing: 2.5px; line-height: 1.45; }
+  .cert .uni span { display: block; color: #F7931E; font-size: 13px; letter-spacing: 3px; margin-top: 6px; }
+  .cert .ed { margin-top: auto; margin-bottom: 46px; color: #fff; text-align: center; font-weight: 900; font-size: 13px; letter-spacing: 2px; line-height: 1.35; opacity: .95; }
+  .cert .ed img { width: 70px; display: block; margin: 0 auto 10px; }
+  .cert .ed b { display: block; color: #F7931E; font-size: 26px; letter-spacing: 1px; }
+  .cert .content { position: absolute; left: 250px; right: 72px; top: 76px; bottom: 60px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .cert .org { font-size: 16px; letter-spacing: 5px; color: #5a6475; font-weight: 700; }
+  .cert h1 { margin: 22px 0 0; font-size: 62px; letter-spacing: 6px; color: #0A1A3F; font-weight: 900; line-height: 1; }
+  .cert h2 { margin: 10px 0 0; font-size: 23px; letter-spacing: 10px; color: #F26B1D; font-weight: 800; }
+  .cert .lead { margin-top: 34px; font-size: 19px; color: #33405a; font-style: italic; font-weight: 500; }
+  .cert .name { margin-top: 14px; min-width: 560px; max-width: 760px; padding: 0 24px 10px; border-bottom: 2px solid #F7931E;
+                font-size: 50px; font-weight: 800; color: #0A1A3F; white-space: nowrap; line-height: 1.15; min-height: 68px; }
+  .cert .text { margin-top: 22px; max-width: 760px; font-size: 18.5px; line-height: 1.6; color: #33405a; }
+  .cert .text b { color: #0A1A3F; }
+  .cert .meta { margin-top: 14px; font-size: 14.5px; color: #5a6475; }
+  .cert .sign { margin-top: auto; width: 330px; position: relative; text-align: center; }
+  .cert .sign img { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); height: 86px; margin-bottom: -14px; }
+  .cert .sign .line { border-top: 1.6px solid #0A1A3F; padding-top: 8px; font-size: 17px; font-weight: 800; color: #0A1A3F; }
+  .cert .sign small { display: block; font-weight: 500; color: #5a6475; font-size: 14px; margin-top: 2px; }
+  .cert .no { position: absolute; right: 52px; bottom: 44px; font-size: 11.5px; color: #8a93a5; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><img src="assets/technovate-mark.svg" alt="" width="40" height="40">
+    <span><b>AJOU TECHNOVATE</b><small>HACKATHON 3.0 · TESTER CERTIFICATE</small></span></a>
+  <span class="spacer"></span>
+  <img class="uni-logo" src="assets/ajou-logo.png" alt="Ajou University in Tashkent">
+</header>
+<main class="wrap" style="max-width:1000px">
+  <section class="card stack maker">
+    <h2 style="margin:0">🎓 Get your Certificate of Appreciation</h2>
+    <p class="muted" style="margin:0">Thank you for testing our hackathon platform! Type your full name exactly as you want it printed, then download your certificate.</p>
+    <form id="f" class="row">
+      <input type="text" id="name" maxlength="60" placeholder="Your full name, e.g. Aziza Karimova" autocomplete="name" required>
+      <button class="btn primary big">Create certificate</button>
+    </form>
+    <div class="preview" id="preview"></div>
+    <div class="actions" id="actions" hidden>
+      <button class="btn primary big" id="pdf">⬇ Download PDF</button>
+      <button class="btn big" id="png">🖼 Download image</button>
+    </div>
+    <p class="muted small" id="hint" style="margin:0">Check the spelling of your name before downloading.</p>
+  </section>
+</main>
+<div id="capture"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const clean = (s) => String(s || "").replace(/\s+/g, " ").trim().slice(0, 60);
+function certNo(name) {            // stable short number from the name, printed for reference
+  let h = 2166136261; for (const ch of name.toLowerCase()) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619) >>> 0; }
+  return "ATH3-T-" + h.toString(36).toUpperCase().padStart(7, "0").slice(-7);
+}
+function certHtml(name) {
+  return `<div class="cert">
+    <div class="frame"></div>
+    <div class="band">
+      <div class="seal"><img src="assets/university-seal.png" alt=""></div>
+      <div class="uni">AJOU<br>UNIVERSITY<span>IN TASHKENT</span></div>
+      <div class="ed"><img src="assets/technovate-mark.svg" alt="">AJOU TECHNOVATE<br>HACKATHON<b>3.0</b></div>
+    </div>
+    <div class="content">
+      <div class="org">AJOU UNIVERSITY IN TASHKENT</div>
+      <h1>CERTIFICATE</h1>
+      <h2>OF APPRECIATION</h2>
+      <div class="lead">This certificate is proudly presented to</div>
+      <div class="name">${esc(name)}</div>
+      <div class="text">for testing the <b>Ajou Technovate Hackathon 3.0</b> digital judging platform<br>and providing valuable feedback that helped make the event a success.</div>
+      <div class="meta">November 2026 · Ajou University in Tashkent</div>
+      <div class="sign"><img src="assets/sign-ramzan-ali.png" alt=""><div class="line">Prof. Ramzan Ali<small>Hackathon Organizer</small></div></div>
+    </div>
+    <div class="no">No. ${certNo(name)}</div>
+  </div>`;
+}
+function fitName(root) {           // shrink long names so they stay on one line
+  const el = root.querySelector(".name"); let size = 50;
+  while (el.scrollWidth > 760 && size > 24) { size -= 1; el.style.fontSize = size + "px"; }
+}
+const preview = document.getElementById("preview"), capture = document.getElementById("capture");
+function scalePreview() { const c = preview.querySelector(".cert"); if (c) c.style.transform = `scale(${preview.clientWidth / 1123})`; }
+let current = "";
+async function show(name) {
+  current = name;
+  preview.innerHTML = certHtml(name); capture.innerHTML = certHtml(name);
+  await document.fonts.ready;
+  fitName(preview); fitName(capture); scalePreview();
+  document.getElementById("actions").hidden = !name;
+}
+addEventListener("resize", scalePreview);
+const fileBase = () => "Certificate-of-Appreciation-" + (current.replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "tester");
+async function render() {
+  await document.fonts.ready;
+  await Promise.all([...capture.querySelectorAll("img")].map((i) => i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; })));
+  return html2canvas(capture.querySelector(".cert"), { scale: 2.5, backgroundColor: "#ffffff", useCORS: true, logging: false });
+}
+document.getElementById("f").onsubmit = (e) => {
+  e.preventDefault(); const n = clean(document.getElementById("name").value); if (!n) return;
+  history.replaceState(null, "", "?name=" + encodeURIComponent(n)); show(n);
+};
+document.getElementById("pdf").onclick = async (e) => {
+  const b = e.currentTarget; b.disabled = true; b.textContent = "Preparing…";
+  try {
+    const canvas = await render(); const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+    pdf.addImage(canvas.toDataURL("image/jpeg", 0.95), "JPEG", 0, 0, 297, 210);
+    pdf.setProperties({ title: "Certificate of Appreciation – " + current, author: "Ajou University in Tashkent" });
+    pdf.save(fileBase() + ".pdf");
+  } finally { b.disabled = false; b.textContent = "⬇ Download PDF"; }
+};
+document.getElementById("png").onclick = async () => {
+  const canvas = await render(); const a = document.createElement("a");
+  a.href = canvas.toDataURL("image/png"); a.download = fileBase() + ".png"; a.click();
+};
+const fromUrl = clean(new URLSearchParams(location.search).get("name"));
+document.getElementById("name").value = fromUrl;
+show(fromUrl);
+</script>
+</body>
+</html>
